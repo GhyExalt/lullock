@@ -1,0 +1,179 @@
+/* Lullock: the look. A low-contrast night palette that stays readable as the
+   scene darkens: the canvas carries the dimming, the words float above it. */
+
+:root {
+  --ink: #cfcdea;
+  --ink-soft: #9d9bc4;
+  --lavender: #b9b8e6;
+  --amber: #e8c88a;
+  --night: #14172e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#night {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#night:active { cursor: grabbing; }
+
+.top {
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.top h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: var(--ink);
+}
+
+.top p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.hint {
+  position: fixed;
+  bottom: 26px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 23, 46, 0.96);
+  cursor: pointer;
+}
+
+.veil[hidden],
+.breath[hidden] {
+  display: none;
+}
+
+.veil-inner { text-align: center; }
+
+.veil-inner h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: var(--ink);
+}
+
+.veil-inner p {
+  margin: 14px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.veil-inner .begin {
+  margin-top: 42px;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--amber);
+}
+
+.breath {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.breath-circle {
+  width: 180px;
+  height: 180px;
+  border: 2px solid var(--lavender);
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(185, 184, 230, 0.25), inset 0 0 40px rgba(185, 184, 230, 0.12);
+}
+
+.breath-words {
+  margin: 34px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.goodnight {
+  margin: 18px 0 0;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+}
+
+.again {
+  margin-top: 46px;
+  pointer-events: auto;
+  background: none;
+  border: 1px solid var(--ink-soft);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.again:hover { color: var(--ink); border-color: var(--ink); }
+
+.sound {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.sound:hover { color: var(--ink); }

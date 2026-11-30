@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — a slow puzzle for switching off</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-phase="start" data-dim="0.12" data-progress="0" data-breath="" data-breath-t="0">
+<canvas id="night" aria-label="Night sky with the Moon Dial puzzle"></canvas>
+<header class="top">
+  <h1>Lullock</h1>
+  <p id="subtitle">turn the ring until the stars rest</p>
+</header>
+<p id="hint" class="hint">drag the ring &middot; or &larr; &rarr; keys</p>
+<div id="veil" class="veil">
+  <div class="veil-inner">
+    <h2>Lullock</h2>
+    <p>a slow puzzle for switching off</p>
+    <p class="begin">tap anywhere to begin</p>
+  </div>
+</div>
+<div id="breath" class="breath" hidden>
+  <div id="breath-circle" class="breath-circle"></div>
+  <p id="breath-words" class="breath-words">breathe in&hellip;</p>
+  <p id="goodnight" class="goodnight" hidden>goodnight &mdash; sleep well</p>
+  <button id="again" class="again" type="button">turn again</button>
+</div>
+<button id="sound" class="sound" type="button">sound: on</button>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
